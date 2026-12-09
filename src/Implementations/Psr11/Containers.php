@@ -153,7 +153,6 @@ final class Containers extends Implementation implements ContainersContract
 
     public static function prefer(string $package): void
     {
-        self::$candidates ??= CandidatesCollection::create();
         parent::prefer($package);
         self::use(null);
     }
