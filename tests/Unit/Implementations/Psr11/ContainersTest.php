@@ -135,6 +135,7 @@ it('appends the candidates that need configuration in allCandidates()', function
     expect(array_keys(Containers::allCandidates()->all()))->toBe([
         ...array_keys(Containers::candidates()->all()),
         'contributte/psr11-container-interface',
+        'firehed/container',
     ]);
 });
 

@@ -42,6 +42,7 @@ The following `psr/container-implementation` implementations are discovered and 
 The following implementations can be discovered, but require manual instantiation due to their configuration requirements:
 
 -   [contributte/psr11-container-interface](https://github.com/contributte/psr11-container-interface) ^0.4 | ^0.5 | ^0.6 | ^0.7
+-   [firehed/container](https://github.com/Firehed/container) ^1.0
 
 The following mock implementations are also available:
 

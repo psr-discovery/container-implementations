@@ -217,5 +217,11 @@ final class Containers extends Implementation implements ContainersContract
             version: '^0.4 | ^0.5 | ^0.6 | ^0.7',
             builder: static fn (): null => null,
         ));
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'firehed/container',
+            version: '^1.0',
+            builder: static fn (): null => null,
+        ));
     }
 }
