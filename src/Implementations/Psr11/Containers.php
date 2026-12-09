@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PsrDiscovery\Implementations\Psr11;
 
+use Override;
 use Psr\Container\ContainerInterface;
 use PsrDiscovery\Collections\CandidatesCollection;
 use PsrDiscovery\Contracts\Implementations\Psr11\ContainersContract;
@@ -19,6 +20,7 @@ final class Containers extends Implementation implements ContainersContract
 
     private static ?ContainerInterface $using = null;
 
+    #[Override]
     public static function add(CandidateEntity $candidate): void
     {
         parent::add($candidate);
@@ -28,6 +30,7 @@ final class Containers extends Implementation implements ContainersContract
     /**
      * @psalm-suppress MixedInferredReturnType,MixedReturnStatement
      */
+    #[Override]
     public static function allCandidates(): CandidatesCollection
     {
         if (self::$extendedCandidates instanceof CandidatesCollection) {
@@ -44,6 +47,7 @@ final class Containers extends Implementation implements ContainersContract
     /**
      * @psalm-suppress MixedInferredReturnType,MixedMethodCall,MixedReturnStatement
      */
+    #[Override]
     public static function candidates(): CandidatesCollection
     {
         if (self::$candidates instanceof CandidatesCollection) {
@@ -130,6 +134,7 @@ final class Containers extends Implementation implements ContainersContract
     /**
      * @psalm-suppress MoreSpecificReturnType,LessSpecificReturnStatement
      */
+    #[Override]
     public static function discover(): ?ContainerInterface
     {
         if (self::$using instanceof ContainerInterface) {
@@ -139,17 +144,20 @@ final class Containers extends Implementation implements ContainersContract
         return Discover::container();
     }
 
+    #[Override]
     public static function discoveries(): array
     {
         return Discover::containers();
     }
 
+    #[Override]
     public static function prefer(string $package): void
     {
         parent::prefer($package);
         self::refreshExtendedCandidates();
     }
 
+    #[Override]
     public static function set(CandidatesCollection $candidates): void
     {
         self::$candidates ??= CandidatesCollection::create();
@@ -160,6 +168,7 @@ final class Containers extends Implementation implements ContainersContract
     /**
      * @psalm-suppress MoreSpecificReturnType,LessSpecificReturnStatement
      */
+    #[Override]
     public static function singleton(): ?ContainerInterface
     {
         if (self::$using instanceof ContainerInterface) {
@@ -169,11 +178,13 @@ final class Containers extends Implementation implements ContainersContract
         return Discover::container(singleton: true);
     }
 
+    #[Override]
     public static function use(?ContainerInterface $instance): void
     {
         self::$using = $instance;
     }
 
+    #[Override]
     public static function using(): ?ContainerInterface
     {
         return self::$using;
