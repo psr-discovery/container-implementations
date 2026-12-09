@@ -192,7 +192,7 @@ final class Containers extends Implementation implements ContainersContract
         $extendedCandidates->add(CandidateEntity::create(
             package: 'contributte/psr11-container-interface',
             version: '^0.4 | ^0.5 | ^0.6 | ^0.7',
-            builder: static fn () => null,
+            builder: static fn (): null => null,
         ));
     }
 }
