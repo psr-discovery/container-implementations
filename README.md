@@ -1,6 +1,6 @@
-**Lightweight library that discovers available [PSR-11 Container](https://www.php-fig.org/psr/psr-11/) implementations by searching for a list of well-known classes that implement the relevant interface, and returns an instance of the first one that is found.**
+**Lightweight library that discovers available [PSR-11 Container](https://www.php-fig.org/psr/psr-11/) implementations by searching for a list of well-known packages that implement the relevant interface, and returns an instance of the first one that is found.**
 
-This package is part of the [PSR Discovery](https://github.com/psr-discovery) utility suite, which also supports [PSR-18 HTTP Clients](https://github.com/psr-discovery/http-client-implementations), [PSR-17 HTTP Factories](https://github.com/psr-discovery/http-factory-implementations), [PSR-14 Event Dispatcher](https://github.com/psr-discovery/event-dispatcher-implementations), [PSR-6 Caches](https://github.com/psr-discovery/cache-implementations) and [PSR-3 Logs](https://github.com/psr-discovery/log-implementations).
+This package is part of the [PSR Discovery](https://github.com/psr-discovery) utility suite, which also supports [PSR-18 HTTP Clients](https://github.com/psr-discovery/http-client-implementations), [PSR-17 HTTP Factories](https://github.com/psr-discovery/http-factory-implementations), [PSR-14 Event Dispatchers](https://github.com/psr-discovery/event-dispatcher-implementations), [PSR-6 Caches](https://github.com/psr-discovery/cache-implementations) and [PSR-3 Logs](https://github.com/psr-discovery/log-implementations).
 
 This is largely intended for inclusion in libraries like SDKs that wish to support PSR-11 Containers without requiring hard dependencies on specific implementations or demanding extra configuration by users.
 
@@ -9,7 +9,6 @@ This is largely intended for inclusion in libraries like SDKs that wish to suppo
 -   [Installation](#installation)
 -   [Usage](#usage)
 -   [Handling Failures](#handling-failures)
--   [Exceptions](#exceptions)
 -   [Singletons](#singletons)
 -   [Mocking Priority](#mocking-priority)
 -   [Preferring an Implementation](#preferring-an-implementation)
@@ -62,7 +61,19 @@ use PsrDiscovery\Discover;
 // Return an instance of the first discovered PSR-11 Container implementation.
 $container = Discover::container();
 
-$container->get(...)
+$container->get(...);
+```
+
+You can also use `Discover::containers()` to retrieve an array with all discovered implementations. This is useful if you want to support implementations that can't be instantiated without configuration.
+
+```php
+use PsrDiscovery\Discover;
+
+$containers = Discover::containers();
+
+foreach ($containers as $container) {
+    echo sprintf('Discovered %s (supports %s)', $container->getPackage(), $container->getVersion());
+}
 ```
 
 ## Handling Failures
@@ -115,7 +126,7 @@ If you wish to prefer a specific implementation over others, you can `prefer()` 
 use PsrDiscovery\Discover;
 use PsrDiscovery\Implementations\Psr11\Containers;
 
-// Prefer the a specific implementation of PSR-11 over others.
+// Prefer a specific implementation of PSR-11 over others.
 Containers::prefer('league/container');
 
 // Return an instance of League\Container\Container,
