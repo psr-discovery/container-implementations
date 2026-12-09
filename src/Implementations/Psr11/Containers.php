@@ -134,6 +134,12 @@ final class Containers extends Implementation implements ContainersContract
             builder: static fn (string $class = '\Spiral\Core\Container'): object => new $class(),
         ));
 
+        self::$candidates->add(CandidateEntity::create(
+            package: 'internal/container',
+            version: '^1.0',
+            builder: static fn (string $class = '\Internal\Container\ObjectContainer'): object => new $class(),
+        ));
+
         return self::$candidates;
     }
 

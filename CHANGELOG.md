@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Added
 
 -   Support for [`spiral/core`](https://github.com/spiral/core) `^3.0`.
+-   Support for [`internal/container`](https://github.com/php-internal/container) `^1.0`.
 
 ## [1.3.0] - 2026-12-08
 

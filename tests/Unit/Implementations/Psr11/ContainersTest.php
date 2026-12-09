@@ -109,6 +109,7 @@ dataset('installed implementations', [
     'aura/di',
     'joomla/di',
     'spiral/core',
+    'internal/container',
 ]);
 
 it('lists its candidates in priority order', function (): void {
@@ -126,6 +127,7 @@ it('lists its candidates in priority order', function (): void {
         'aura/di',
         'joomla/di',
         'spiral/core',
+        'internal/container',
     ]);
 });
 
