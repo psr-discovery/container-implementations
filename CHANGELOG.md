@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 -   Require `psr-discovery/discovery` `^1.3`, which is what makes `Discover` honour `use()`.
 -   `Containers::singleton()` and `Discover::container(singleton: true)` now return the same instance. Each used to keep its own.
 -   `add()`, `prefer()` and `set()` no longer clear an instance set with `use()`. It stays in use until `use(null)`.
+-   `joomla/di` is supported at `^3.0 | ^4.0` instead of `^1.5 | ^2.0`. The older releases cannot be installed on PHP 8.2, which this package requires.
 
 ### Fixed
 

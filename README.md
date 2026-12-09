@@ -28,7 +28,7 @@ The following `psr/container-implementation` implementations are discovered and 
 
 -   [aura/di](https://github.com/auraphp/Aura.Di) ^4.0
 -   [illuminate/container](https://github.com/illuminate/container) ^8.0 | ^9.0 | ^10.0
--   [joomla/di](https://github.com/joomla-framework/di) ^1.5 | ^2.0
+-   [joomla/di](https://github.com/joomla-framework/di) ^3.0 | ^4.0
 -   [laminas/laminas-servicemanager](https://github.com/laminas/laminas-servicemanager) ^3.3
 -   [laravel/framework](https://github.com/laravel/framework) ^7.0 | ^8.0 | ^9.0 | ^10.0
 -   [league/container](https://github.com/thephpleague/container) ^3.0 | ^4.0

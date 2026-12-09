@@ -120,7 +120,7 @@ final class Containers extends Implementation implements ContainersContract
 
         self::$candidates->add(CandidateEntity::create(
             package: 'joomla/di',
-            version: '^1.5 | ^2.0',
+            version: '^3.0 | ^4.0',
             builder: static fn (string $class = '\Joomla\DI\Container'): object => new $class(),
         ));
 
