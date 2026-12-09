@@ -30,3 +30,17 @@ it('keeps the default candidates when prefer() is the first call', function (): 
     expect($packages[0] ?? null)->toBe('league/container');
     expect($packages)->toContain('php-di/php-di');
 });
+
+it('reports the instance passed to use() through using()', function (): void {
+    $instance = mock(ContainerInterface::class);
+    Containers::use($instance);
+
+    expect(Containers::using())->toBe($instance);
+});
+
+it('makes Discover::container() return the instance passed to use()', function (): void {
+    $instance = mock(ContainerInterface::class);
+    Containers::use($instance);
+
+    expect(Discover::container())->toBe($instance);
+});

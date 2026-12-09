@@ -178,4 +178,9 @@ final class Containers extends Implementation implements ContainersContract
         self::$singleton = $instance;
         self::$using = $instance;
     }
+
+    public static function using(): ?ContainerInterface
+    {
+        return self::$using;
+    }
 }
