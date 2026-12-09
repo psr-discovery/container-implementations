@@ -6,3 +6,4 @@ composer.lock
 .DS_Store
 composer.local.json
 NOTES.md
+/.phpunit.cache
