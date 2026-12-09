@@ -65,8 +65,6 @@ interface ContainersContract extends ImplementationContract
 
     /**
      * Use a specific implementation instance.
-     *
-     * @param ?ContainerInterface $instance
      */
     public static function use(?ContainerInterface $instance): void;
 
