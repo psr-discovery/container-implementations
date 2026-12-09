@@ -103,7 +103,7 @@ final class Containers extends Implementation implements ContainersContract
         self::$candidates->add(CandidateEntity::create(
             package: 'yiisoft/di',
             version: '^1.0',
-            builder: static fn (string $class = '\Yiisoft\Di\Container'): object => new $class(),
+            builder: static fn (string $class = '\Yiisoft\Di\Container', string $config = '\Yiisoft\Di\ContainerConfig'): object => new $class($config::create()),
         ));
 
         self::$candidates->add(CandidateEntity::create(
