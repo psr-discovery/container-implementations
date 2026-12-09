@@ -26,21 +26,21 @@ Successful discovery requires the presence of a compatible implementation in the
 
 The following `psr/container-implementation` implementations are discovered and instantiated automatically:
 
--   [aura/di](https://github.com/auraphp/Aura.Di) ^4.0
--   [illuminate/container](https://github.com/illuminate/container) ^8.0 | ^9.0 | ^10.0
+-   [aura/di](https://github.com/auraphp/Aura.Di) ^4.0 | ^5.0
+-   [illuminate/container](https://github.com/illuminate/container) ^8.0 | ^9.0 | ^10.0 | ^11.0 | ^12.0 | ^13.0
 -   [joomla/di](https://github.com/joomla-framework/di) ^3.0 | ^4.0
--   [laminas/laminas-servicemanager](https://github.com/laminas/laminas-servicemanager) ^3.3
--   [laravel/framework](https://github.com/laravel/framework) ^7.0 | ^8.0 | ^9.0 | ^10.0
--   [league/container](https://github.com/thephpleague/container) ^3.0 | ^4.0
+-   [laminas/laminas-servicemanager](https://github.com/laminas/laminas-servicemanager) ^3.3 | ^4.0
+-   [laravel/framework](https://github.com/laravel/framework) ^7.0 | ^8.0 | ^9.0 | ^10.0 | ^11.0 | ^12.0 | ^13.0
+-   [league/container](https://github.com/thephpleague/container) ^3.0 | ^4.0 | ^5.0
 -   [php-di/php-di](https://github.com/PHP-DI/PHP-DI) ^6.0 | ^7.0
--   [silverstripe/framework](https://github.com/silverstripe/silverstripe-framework) ^4.0
--   [symfony/dependency-injection](https://github.com/symfony/dependency-injection) ^3.3 | ^4.0 | ^5.0 | ^6.0 | ^7.0
--   [symfony/symfony](https://github.com/symfony/symfony) ^3.3 | ^4.0 | ^5.0 | ^6.0 | ^7.0
+-   [silverstripe/framework](https://github.com/silverstripe/silverstripe-framework) ^4.0 | ^5.0 | ^6.0
+-   [symfony/dependency-injection](https://github.com/symfony/dependency-injection) ^3.3 | ^4.0 | ^5.0 | ^6.0 | ^7.0 | ^8.0
+-   [symfony/symfony](https://github.com/symfony/symfony) ^3.3 | ^4.0 | ^5.0 | ^6.0 | ^7.0 | ^8.0
 -   [yiisoft/di](https://github.com/yiisoft/di) ^1.0
 
 The following implementations can be discovered, but require manual instantiation due to their configuration requirements:
 
--   [contributte/psr11-container-interface](https://github.com/contributte/psr11-container-interface) ^0.4
+-   [contributte/psr11-container-interface](https://github.com/contributte/psr11-container-interface) ^0.4 | ^0.5 | ^0.6 | ^0.7
 
 The following mock implementations are also available:
 

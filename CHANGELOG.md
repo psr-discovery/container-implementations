@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Added
 
 -   `Containers::using()` returns the instance set with `use()`, and `Discover::container()` now returns that instance instead of ignoring it.
+-   Support for newer releases: `laravel/framework` 12 and 13, `illuminate/container` 11 to 13, `symfony/dependency-injection` and `symfony/symfony` 8, `league/container` 5, `laminas/laminas-servicemanager` 4, `silverstripe/framework` 5 and 6, `aura/di` 5, and `contributte/psr11-container-interface` 0.5 to 0.7.
 
 ### Changed
 
@@ -23,7 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 -   The README's "Using a Specific Implementation" example passed a package name to `use()`, which accepts an instance.
 -   The mock candidate was `psr-mock/event-dispatcher-implementation`, a PSR-14 package. It is now `psr-mock/container-implementation`, as the README states.
 -   `Containers::allCandidates()` and `Discover::containers()` now reflect `add()`, `prefer()` and `set()` calls made after the list was first read.
--   `aura/di` was built with `new Aura\Di\Container()`, which fails because that constructor requires an injection factory, so the package was always skipped. The builder now passes one.
+-   `aura/di` was built with `new Aura\Di\Container()`, which fails because that constructor has required arguments, so the package was always skipped. It is now built through `Aura\Di\ContainerBuilder`, which works for `aura/di` 4 and 5.
 -   `yiisoft/di` 1.0 to 1.3 require a `ContainerConfig`, so those releases were skipped. The builder now passes one.
 -   `php-di/php-di` `^5.4.2` was offered, but its container cannot be constructed without arguments, so it was always skipped. The supported range is now `^6.0 | ^7.0`.
 -   `contributte/psr11-container-interface` wraps a Nette container and cannot be constructed without one, so it was always skipped. It moved to the candidates that need configuration: `Containers::allCandidates()` and `Discover::containers()` still list it, and `Discover::container()` no longer tries to build it.

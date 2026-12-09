@@ -42,7 +42,7 @@ final class Containers extends Implementation implements ContainersContract
     }
 
     /**
-     * @psalm-suppress MixedInferredReturnType,MixedReturnStatement
+     * @psalm-suppress MixedInferredReturnType,MixedMethodCall,MixedReturnStatement
      */
     public static function candidates(): CandidatesCollection
     {
@@ -60,37 +60,37 @@ final class Containers extends Implementation implements ContainersContract
 
         self::$candidates->add(CandidateEntity::create(
             package: 'laravel/framework',
-            version: '^7.0 | ^8.0 | ^9.0 | ^10.0 | ^11.0',
+            version: '^7.0 | ^8.0 | ^9.0 | ^10.0 | ^11.0 | ^12.0 | ^13.0',
             builder: static fn (string $class = '\Illuminate\Container\Container'): object => new $class(),
         ));
 
         self::$candidates->add(CandidateEntity::create(
             package: 'illuminate/container',
-            version: '^8.0 | ^9.0 | ^10.0',
+            version: '^8.0 | ^9.0 | ^10.0 | ^11.0 | ^12.0 | ^13.0',
             builder: static fn (string $class = '\Illuminate\Container\Container'): object => new $class(),
         ));
 
         self::$candidates->add(CandidateEntity::create(
             package: 'symfony/symfony',
-            version: '^3.3 | ^4.0 | ^5.0 | ^6.0 | ^7.0',
+            version: '^3.3 | ^4.0 | ^5.0 | ^6.0 | ^7.0 | ^8.0',
             builder: static fn (string $class = '\Symfony\Component\DependencyInjection\Container'): object => new $class(),
         ));
 
         self::$candidates->add(CandidateEntity::create(
             package: 'symfony/dependency-injection',
-            version: '^3.3 | ^4.0 | ^5.0 | ^6.0 | ^7.0',
+            version: '^3.3 | ^4.0 | ^5.0 | ^6.0 | ^7.0 | ^8.0',
             builder: static fn (string $class = '\Symfony\Component\DependencyInjection\Container'): object => new $class(),
         ));
 
         self::$candidates->add(CandidateEntity::create(
             package: 'league/container',
-            version: '^3.0 | ^4.0',
+            version: '^3.0 | ^4.0 | ^5.0',
             builder: static fn (string $class = '\League\Container\Container'): object => new $class(),
         ));
 
         self::$candidates->add(CandidateEntity::create(
             package: 'laminas/laminas-servicemanager',
-            version: '^3.3',
+            version: '^3.3 | ^4.0',
             builder: static fn (string $class = '\Laminas\ServiceManager\ServiceManager'): object => new $class(),
         ));
 
@@ -108,14 +108,14 @@ final class Containers extends Implementation implements ContainersContract
 
         self::$candidates->add(CandidateEntity::create(
             package: 'silverstripe/framework',
-            version: '^4.0',
+            version: '^4.0 | ^5.0 | ^6.0',
             builder: static fn (string $class = '\SilverStripe\Core\Injector\Injector'): object => new $class(),
         ));
 
         self::$candidates->add(CandidateEntity::create(
             package: 'aura/di',
-            version: '^4.0',
-            builder: static fn (string $class = '\Aura\Di\Container', string $factory = '\Aura\Di\Injection\InjectionFactory', string $resolver = '\Aura\Di\Resolver\Resolver', string $reflector = '\Aura\Di\Resolver\Reflector'): object => new $class(new $factory(new $resolver(new $reflector()))),
+            version: '^4.0 | ^5.0',
+            builder: static fn (string $class = '\Aura\Di\ContainerBuilder'): object => (new $class())->newInstance(),
         ));
 
         self::$candidates->add(CandidateEntity::create(
@@ -191,7 +191,7 @@ final class Containers extends Implementation implements ContainersContract
 
         $extendedCandidates->add(CandidateEntity::create(
             package: 'contributte/psr11-container-interface',
-            version: '^0.4',
+            version: '^0.4 | ^0.5 | ^0.6 | ^0.7',
             builder: static fn () => null,
         ));
     }

@@ -10,6 +10,7 @@ parameters:
     bootstrapFiles:
 
     ignoreErrors:
+        - '#Call to an undefined method object::newInstance\(\).#'
 
     reportUnmatchedIgnoredErrors: true
     treatPhpDocTypesAsCertain: false
