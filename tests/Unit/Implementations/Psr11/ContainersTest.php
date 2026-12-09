@@ -44,3 +44,7 @@ it('makes Discover::container() return the instance passed to use()', function (
 
     expect(Discover::container())->toBe($instance);
 });
+
+it('lists the PSR-11 mock first', function (): void {
+    expect(array_key_first(Containers::candidates()->all()))->toBe('psr-mock/container-implementation');
+});

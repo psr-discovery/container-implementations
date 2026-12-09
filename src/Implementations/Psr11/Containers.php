@@ -54,9 +54,9 @@ final class Containers extends Implementation implements ContainersContract
         self::$candidates = CandidatesCollection::create();
 
         self::$candidates->add(CandidateEntity::create(
-            package: 'psr-mock/event-dispatcher-implementation',
+            package: 'psr-mock/container-implementation',
             version: '^1.0',
-            builder: static fn (string $class = '\PsrMock\Psr14\EventDispatcher'): object => new $class(),
+            builder: static fn (string $class = '\PsrMock\Psr11\Container'): object => new $class(),
         ));
 
         self::$candidates->add(CandidateEntity::create(

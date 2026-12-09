@@ -18,6 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 -   `Containers::prefer()` no longer discards the default candidates when it is the first call made to the registry.
 -   The README's "Using a Specific Implementation" example passed a package name to `use()`, which accepts an instance.
+-   The mock candidate was `psr-mock/event-dispatcher-implementation`, a PSR-14 package. It is now `psr-mock/container-implementation`, as the README states.
 
 ## [1.2.0] - 2024-12-05
 
