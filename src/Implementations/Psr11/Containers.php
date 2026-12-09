@@ -70,7 +70,7 @@ final class Containers extends Implementation implements ContainersContract
 
         self::$candidates->add(CandidateEntity::create(
             package: 'illuminate/container',
-            version: '^8.0 | ^9.0 | ^10.0 | ^11.0 | ^12.0 | ^13.0',
+            version: '^7.0 | ^8.0 | ^9.0 | ^10.0 | ^11.0 | ^12.0 | ^13.0',
             builder: static fn (string $class = '\Illuminate\Container\Container'): object => new $class(),
         ));
 

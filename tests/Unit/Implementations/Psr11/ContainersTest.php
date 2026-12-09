@@ -166,6 +166,13 @@ it('leaves out php-di 5, whose container cannot be built without arguments', fun
         ->and(Semver::satisfies('5.4.6', $version))->toBeFalse();
 });
 
+it('offers illuminate/container from the same release as laravel/framework', function (): void {
+    $version = Containers::candidates()->get('illuminate/container')?->getVersion() ?? '';
+
+    expect($version)->toBe(Containers::candidates()->get('laravel/framework')?->getVersion())
+        ->and(Semver::satisfies('7.30.6', $version))->toBeTrue();
+});
+
 it('returns the same candidates collection on every call', function (): void {
     expect(Containers::candidates())->toBe(Containers::candidates())
         ->and(Containers::allCandidates())->toBe(Containers::allCandidates());

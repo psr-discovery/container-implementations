@@ -24,7 +24,7 @@
     "require-dev": {
         "aura/di": "^4.0 || ^5.0",
         "friendsofphp/php-cs-fixer": "^3.95",
-        "illuminate/container": "^8.0 || ^9.0 || ^10.0 || ^11.0 || ^12.0 || ^13.0",
+        "illuminate/container": "^7.0 || ^8.0 || ^9.0 || ^10.0 || ^11.0 || ^12.0 || ^13.0",
         "internal/container": "^1.0",
         "joomla/di": "^3.0 || ^4.0",
         "laminas/laminas-servicemanager": "^3.3 || ^4.0",

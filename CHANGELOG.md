@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 -   Support for [`spiral/core`](https://github.com/spiral/core) `^3.0`.
 -   Support for [`internal/container`](https://github.com/php-internal/container) `^1.0`.
 -   Support for [`firehed/container`](https://github.com/Firehed/container) `^1.0`, among the candidates that need configuration.
+-   Support for `illuminate/container` 7, the release `laravel/framework` was already supported from.
 
 ## [1.3.0] - 2026-12-08
 

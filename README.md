@@ -26,7 +26,7 @@ Successful discovery requires the presence of a compatible implementation in the
 The following `psr/container-implementation` implementations are discovered and instantiated automatically:
 
 -   [aura/di](https://github.com/auraphp/Aura.Di) ^4.0 | ^5.0
--   [illuminate/container](https://github.com/illuminate/container) ^8.0 | ^9.0 | ^10.0 | ^11.0 | ^12.0 | ^13.0
+-   [illuminate/container](https://github.com/illuminate/container) ^7.0 | ^8.0 | ^9.0 | ^10.0 | ^11.0 | ^12.0 | ^13.0
 -   [internal/container](https://github.com/php-internal/container) ^1.0
 -   [joomla/di](https://github.com/joomla-framework/di) ^3.0 | ^4.0
 -   [laminas/laminas-servicemanager](https://github.com/laminas/laminas-servicemanager) ^3.3 | ^4.0
