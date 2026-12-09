@@ -17,7 +17,7 @@ final class Containers extends Implementation implements ContainersContract
 
     private static ?CandidatesCollection $extendedCandidates = null;
 
-    private static ?ContainerInterface   $using = null;
+    private static ?ContainerInterface $using = null;
 
     public static function add(CandidateEntity $candidate): void
     {
