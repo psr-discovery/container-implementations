@@ -3,8 +3,7 @@
 declare(strict_types=1);
 
 use Composer\Semver\Constraint\ConstraintInterface;
-use Composer\Semver\Semver;
-use Composer\Semver\VersionParser;
+use Composer\Semver\{Semver, VersionParser};
 use Psr\Container\ContainerInterface;
 use PsrDiscovery\Collections\CandidatesCollection;
 use PsrDiscovery\Discover;
