@@ -24,6 +24,7 @@ final class Containers extends Implementation implements ContainersContract
     public static function add(CandidateEntity $candidate): void
     {
         parent::add($candidate);
+        self::refreshExtendedCandidates();
         self::use(null);
     }
 
@@ -36,10 +37,11 @@ final class Containers extends Implementation implements ContainersContract
             return self::$extendedCandidates;
         }
 
-        self::$extendedCandidates = CandidatesCollection::create();
-        self::$extendedCandidates->set(self::candidates());
+        $extendedCandidates = CandidatesCollection::create();
+        self::$extendedCandidates = $extendedCandidates;
+        self::refreshExtendedCandidates();
 
-        return self::$extendedCandidates;
+        return $extendedCandidates;
     }
 
     /**
@@ -154,6 +156,7 @@ final class Containers extends Implementation implements ContainersContract
     public static function prefer(string $package): void
     {
         parent::prefer($package);
+        self::refreshExtendedCandidates();
         self::use(null);
     }
 
@@ -161,6 +164,7 @@ final class Containers extends Implementation implements ContainersContract
     {
         self::$candidates ??= CandidatesCollection::create();
         parent::set($candidates);
+        self::refreshExtendedCandidates();
         self::use(null);
     }
 
@@ -182,5 +186,16 @@ final class Containers extends Implementation implements ContainersContract
     public static function using(): ?ContainerInterface
     {
         return self::$using;
+    }
+
+    private static function refreshExtendedCandidates(): void
+    {
+        $extendedCandidates = self::$extendedCandidates;
+
+        if (! $extendedCandidates instanceof CandidatesCollection) {
+            return;
+        }
+
+        $extendedCandidates->set(self::candidates());
     }
 }

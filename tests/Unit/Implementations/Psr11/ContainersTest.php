@@ -3,7 +3,9 @@
 declare(strict_types=1);
 
 use Psr\Container\ContainerInterface;
+use PsrDiscovery\Collections\CandidatesCollection;
 use PsrDiscovery\Discover;
+use PsrDiscovery\Entities\CandidateEntity;
 use PsrDiscovery\Implementations\Psr11\Containers;
 
 beforeEach(function (): void {
@@ -47,4 +49,31 @@ it('makes Discover::container() return the instance passed to use()', function (
 
 it('lists the PSR-11 mock first', function (): void {
     expect(array_key_first(Containers::candidates()->all()))->toBe('psr-mock/container-implementation');
+});
+
+it('adds to the list allCandidates() already returned', function (): void {
+    $all = Containers::allCandidates();
+
+    Containers::add(CandidateEntity::create('vendor/custom', '^1.0', static fn (): object => new stdClass()));
+
+    expect($all->has('vendor/custom'))->toBeTrue();
+});
+
+it('replaces the list allCandidates() already returned when set() is called', function (): void {
+    $all = Containers::allCandidates();
+
+    Containers::set(CandidatesCollection::create([
+        'vendor/custom' => CandidateEntity::create('vendor/custom', '^1.0', static fn (): object => new stdClass()),
+    ]));
+
+    expect($all->has('vendor/custom'))->toBeTrue();
+    expect($all->has('php-di/php-di'))->toBeFalse();
+});
+
+it('reorders the list allCandidates() already returned when prefer() is called', function (): void {
+    $all = Containers::allCandidates();
+
+    Containers::prefer('league/container');
+
+    expect(array_key_first($all->all()))->toBe('league/container');
 });
