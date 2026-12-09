@@ -17,15 +17,12 @@ final class Containers extends Implementation implements ContainersContract
 
     private static ?CandidatesCollection $extendedCandidates = null;
 
-    private static ?ContainerInterface   $singleton = null;
-
     private static ?ContainerInterface   $using = null;
 
     public static function add(CandidateEntity $candidate): void
     {
         parent::add($candidate);
         self::refreshExtendedCandidates();
-        self::use(null);
     }
 
     /**
@@ -157,7 +154,6 @@ final class Containers extends Implementation implements ContainersContract
     {
         parent::prefer($package);
         self::refreshExtendedCandidates();
-        self::use(null);
     }
 
     public static function set(CandidatesCollection $candidates): void
@@ -165,21 +161,22 @@ final class Containers extends Implementation implements ContainersContract
         self::$candidates ??= CandidatesCollection::create();
         parent::set($candidates);
         self::refreshExtendedCandidates();
-        self::use(null);
     }
 
+    /**
+     * @psalm-suppress MoreSpecificReturnType,LessSpecificReturnStatement
+     */
     public static function singleton(): ?ContainerInterface
     {
         if (self::$using instanceof ContainerInterface) {
             return self::$using;
         }
 
-        return self::$singleton ??= self::discover();
+        return Discover::container(singleton: true);
     }
 
     public static function use(?ContainerInterface $instance): void
     {
-        self::$singleton = $instance;
         self::$using = $instance;
     }
 

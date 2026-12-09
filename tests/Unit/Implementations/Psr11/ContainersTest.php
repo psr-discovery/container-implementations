@@ -12,14 +12,14 @@ beforeEach(function (): void {
     foreach ([Containers::class] as $registry) {
         $reflection = new ReflectionClass($registry);
 
-        foreach (['candidates', 'extendedCandidates', 'singleton', 'using'] as $property) {
+        foreach (['candidates', 'extendedCandidates', 'using'] as $property) {
             $reflection->getProperty($property)->setValue(null, null);
         }
     }
 
     $discover = new ReflectionClass(Discover::class);
 
-    foreach (['candidates', 'discovered', 'extendedCandidates', 'singletons'] as $property) {
+    foreach (['candidates', 'discovered', 'extendedCandidates', 'singletons', 'snapshots'] as $property) {
         $discover->getProperty($property)->setValue(null, []);
     }
 });
@@ -76,4 +76,23 @@ it('reorders the list allCandidates() already returned when prefer() is called',
     Containers::prefer('league/container');
 
     expect(array_key_first($all->all()))->toBe('league/container');
+});
+
+it('shares its singleton with Discover', function (): void {
+    Containers::set(CandidatesCollection::create([
+        CandidateEntity::create('pestphp/pest', '*', static fn (): object => mock(ContainerInterface::class)),
+    ]));
+
+    expect(Containers::singleton())->toBe(Discover::container(singleton: true));
+});
+
+it('keeps the instance passed to use() when its candidates change', function (): void {
+    $instance = mock(ContainerInterface::class);
+    Containers::use($instance);
+
+    Containers::add(CandidateEntity::create('vendor/custom', '^1.0', static fn (): object => new stdClass()));
+    Containers::prefer('vendor/custom');
+    Containers::set(CandidatesCollection::create());
+
+    expect(Containers::using())->toBe($instance);
 });
