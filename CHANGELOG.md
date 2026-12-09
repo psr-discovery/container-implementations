@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 -   The README's "Using a Specific Implementation" example passed a package name to `use()`, which accepts an instance.
 -   The mock candidate was `psr-mock/event-dispatcher-implementation`, a PSR-14 package. It is now `psr-mock/container-implementation`, as the README states.
 -   `Containers::allCandidates()` and `Discover::containers()` now reflect `add()`, `prefer()` and `set()` calls made after the list was first read.
+-   `aura/di` was built with `new Aura\Di\Container()`, which fails because that constructor requires an injection factory, so the package was always skipped. The builder now passes one.
 
 ## [1.2.0] - 2024-12-05
 
