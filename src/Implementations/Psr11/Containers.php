@@ -115,7 +115,7 @@ final class Containers extends Implementation implements ContainersContract
         self::$candidates->add(CandidateEntity::create(
             package: 'aura/di',
             version: '^4.0 | ^5.0',
-            builder: static fn (string $class = '\Aura\Di\ContainerBuilder'): object => (new $class())->newInstance(),
+            builder: static fn (string $class = '\Aura\Di\ContainerBuilder'): mixed => (new $class())->newInstance(),
         ));
 
         self::$candidates->add(CandidateEntity::create(
