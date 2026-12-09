@@ -128,6 +128,12 @@ final class Containers extends Implementation implements ContainersContract
             builder: static fn (string $class = '\Joomla\DI\Container'): object => new $class(),
         ));
 
+        self::$candidates->add(CandidateEntity::create(
+            package: 'spiral/core',
+            version: '^3.0',
+            builder: static fn (string $class = '\Spiral\Core\Container'): object => new $class(),
+        ));
+
         return self::$candidates;
     }
 

@@ -108,6 +108,7 @@ dataset('installed implementations', [
     'yiisoft/di',
     'aura/di',
     'joomla/di',
+    'spiral/core',
 ]);
 
 it('lists its candidates in priority order', function (): void {
@@ -124,6 +125,7 @@ it('lists its candidates in priority order', function (): void {
         'silverstripe/framework',
         'aura/di',
         'joomla/di',
+        'spiral/core',
     ]);
 });
 

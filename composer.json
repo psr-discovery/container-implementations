@@ -34,6 +34,7 @@
         "phpstan/phpstan": "^2.4",
         "phpstan/phpstan-strict-rules": "^2.1",
         "rector/rector": "^2.9",
+        "spiral/core": "^3.0",
         "symfony/dependency-injection": "^3.3 || ^4.0 || ^5.0 || ^6.0 || ^7.0 || ^8.0",
         "vimeo/psalm": "^7.32",
         "wikimedia/composer-merge-plugin": "^2.1",
