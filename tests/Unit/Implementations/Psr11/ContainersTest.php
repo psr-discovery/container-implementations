@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+use Composer\Semver\Constraint\ConstraintInterface;
+use Composer\Semver\Semver;
+use Composer\Semver\VersionParser;
 use Psr\Container\ContainerInterface;
 use PsrDiscovery\Collections\CandidatesCollection;
 use PsrDiscovery\Discover;
@@ -95,4 +98,144 @@ it('keeps the instance passed to use() when its candidates change', function ():
     Containers::set(CandidatesCollection::create());
 
     expect(Containers::using())->toBe($instance);
+});
+
+dataset('installed implementations', [
+    'illuminate/container',
+    'symfony/dependency-injection',
+    'league/container',
+    'laminas/laminas-servicemanager',
+    'php-di/php-di',
+    'yiisoft/di',
+    'aura/di',
+    'joomla/di',
+]);
+
+it('lists its candidates in priority order', function (): void {
+    expect(array_keys(Containers::candidates()->all()))->toBe([
+        'psr-mock/container-implementation',
+        'laravel/framework',
+        'illuminate/container',
+        'symfony/symfony',
+        'symfony/dependency-injection',
+        'league/container',
+        'laminas/laminas-servicemanager',
+        'php-di/php-di',
+        'yiisoft/di',
+        'silverstripe/framework',
+        'aura/di',
+        'joomla/di',
+    ]);
+});
+
+it('appends the candidates that need configuration in allCandidates()', function (): void {
+    expect(array_keys(Containers::allCandidates()->all()))->toBe([
+        ...array_keys(Containers::candidates()->all()),
+        'contributte/psr11-container-interface',
+    ]);
+});
+
+it('gives every candidate a version constraint Composer can parse', function (): void {
+    $parser = new VersionParser();
+
+    foreach (Containers::allCandidates()->all() as $candidate) {
+        expect($parser->parseConstraints($candidate->getVersion()))->toBeInstanceOf(ConstraintInterface::class);
+    }
+});
+
+it('discovers and builds each implementation installed for development', function (string $package): void {
+    $candidate = Containers::candidates()->get($package);
+
+    expect($candidate)->toBeInstanceOf(CandidateEntity::class);
+
+    $built = $candidate->build();
+    Containers::prefer($package);
+
+    expect($built)->toBeInstanceOf(ContainerInterface::class)
+        ->and(Discover::container())->toBeInstanceOf($built::class);
+})->with('installed implementations');
+
+it('leaves out php-di 5, whose container cannot be built without arguments', function (): void {
+    $version = Containers::candidates()->get('php-di/php-di')?->getVersion() ?? '';
+
+    expect(Semver::satisfies('7.1.1', $version))->toBeTrue()
+        ->and(Semver::satisfies('5.4.6', $version))->toBeFalse();
+});
+
+it('returns the same candidates collection on every call', function (): void {
+    expect(Containers::candidates())->toBe(Containers::candidates())
+        ->and(Containers::allCandidates())->toBe(Containers::allCandidates());
+});
+
+it('discovers a candidate passed to add() once it is preferred', function (): void {
+    $instance = mock(ContainerInterface::class);
+    Containers::add(CandidateEntity::create('pestphp/pest', '*', static fn (): object => $instance));
+    Containers::prefer('pestphp/pest');
+
+    expect(Containers::discover())->toBe($instance);
+});
+
+it('discovers only from the candidates passed to set()', function (): void {
+    $instance = mock(ContainerInterface::class);
+    Containers::set(CandidatesCollection::create([
+        CandidateEntity::create('pestphp/pest', '*', static fn (): object => $instance),
+    ]));
+
+    expect(Containers::discover())->toBe($instance);
+});
+
+it('discovers nothing when no candidate is installed', function (): void {
+    Containers::set(CandidatesCollection::create([
+        CandidateEntity::create('vendor/missing', '^1.0', static fn (): object => new stdClass()),
+    ]));
+
+    expect(Containers::discover())->toBeNull()
+        ->and(Containers::singleton())->toBeNull();
+});
+
+it('builds a new instance on every discover() call', function (): void {
+    Containers::set(CandidatesCollection::create([
+        CandidateEntity::create('pestphp/pest', '*', static fn (): object => mock(ContainerInterface::class)),
+    ]));
+
+    expect(Containers::discover())->toBeInstanceOf(ContainerInterface::class)->not->toBe(Containers::discover());
+});
+
+it('returns one instance from singleton()', function (): void {
+    Containers::set(CandidatesCollection::create([
+        CandidateEntity::create('pestphp/pest', '*', static fn (): object => mock(ContainerInterface::class)),
+    ]));
+
+    expect(Containers::singleton())->toBeInstanceOf(ContainerInterface::class)->toBe(Containers::singleton());
+});
+
+it('returns the instance passed to use() from discover() and singleton()', function (): void {
+    $instance = mock(ContainerInterface::class);
+    Containers::use($instance);
+
+    expect(Containers::discover())->toBe($instance)
+        ->and(Containers::singleton())->toBe($instance);
+});
+
+it('returns to discovery when use() is given null', function (): void {
+    $discovered = mock(ContainerInterface::class);
+    Containers::set(CandidatesCollection::create([
+        CandidateEntity::create('pestphp/pest', '*', static fn (): object => $discovered),
+    ]));
+    Containers::use(mock(ContainerInterface::class));
+    Containers::use(null);
+
+    expect(Containers::using())->toBeNull()
+        ->and(Containers::discover())->toBe($discovered);
+});
+
+it('lists the installed candidates through discoveries()', function (): void {
+    Containers::set(CandidatesCollection::create([
+        CandidateEntity::create('pestphp/pest', '*', static fn (): object => new stdClass()),
+        CandidateEntity::create('vendor/missing', '^1.0', static fn (): object => new stdClass()),
+    ]));
+
+    $packages = array_map(static fn (CandidateEntity $candidate): string => $candidate->getPackage(), Containers::discoveries());
+
+    expect($packages)->toContain('pestphp/pest')->not->toContain('vendor/missing');
 });
