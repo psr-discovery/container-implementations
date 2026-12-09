@@ -7,8 +7,6 @@ parameters:
     paths:
         - src
 
-    bootstrapFiles:
-
     ignoreErrors:
         - '#Call to an undefined method object::newInstance\(\).#'
 
