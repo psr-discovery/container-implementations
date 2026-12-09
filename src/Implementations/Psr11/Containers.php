@@ -96,7 +96,7 @@ final class Containers extends Implementation implements ContainersContract
 
         self::$candidates->add(CandidateEntity::create(
             package: 'php-di/php-di',
-            version: '^5.4.2 | ^6.0 | ^7.0',
+            version: '^6.0 | ^7.0',
             builder: static fn (string $class = '\DI\Container'): object => new $class(),
         ));
 

@@ -24,6 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 -   `Containers::allCandidates()` and `Discover::containers()` now reflect `add()`, `prefer()` and `set()` calls made after the list was first read.
 -   `aura/di` was built with `new Aura\Di\Container()`, which fails because that constructor requires an injection factory, so the package was always skipped. The builder now passes one.
 -   `yiisoft/di` 1.0 to 1.3 require a `ContainerConfig`, so those releases were skipped. The builder now passes one.
+-   `php-di/php-di` `^5.4.2` was offered, but its container cannot be constructed without arguments, so it was always skipped. The supported range is now `^6.0 | ^7.0`.
 
 ## [1.2.0] - 2024-12-05
 

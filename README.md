@@ -33,7 +33,7 @@ The following `psr/container-implementation` implementations are discovered and 
 -   [laminas/laminas-servicemanager](https://github.com/laminas/laminas-servicemanager) ^3.3
 -   [laravel/framework](https://github.com/laravel/framework) ^7.0 | ^8.0 | ^9.0 | ^10.0
 -   [league/container](https://github.com/thephpleague/container) ^3.0 | ^4.0
--   [php-di/php-di](https://github.com/PHP-DI/PHP-DI) ^5.4.2 | ^6.0 | ^7.0
+-   [php-di/php-di](https://github.com/PHP-DI/PHP-DI) ^6.0 | ^7.0
 -   [silverstripe/framework](https://github.com/silverstripe/silverstripe-framework) ^4.0
 -   [symfony/dependency-injection](https://github.com/symfony/dependency-injection) ^3.3 | ^4.0 | ^5.0 | ^6.0 | ^7.0
 -   [symfony/symfony](https://github.com/symfony/symfony) ^3.3 | ^4.0 | ^5.0 | ^6.0 | ^7.0
