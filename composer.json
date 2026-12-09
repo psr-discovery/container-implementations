@@ -15,7 +15,7 @@
             "homepage": "https://evansims.com/"
         }
     ],
-    "homepage": "https://github.com/psr-discovery/http-client-implementations",
+    "homepage": "https://github.com/psr-discovery/container-implementations",
     "require": {
         "php": "^8.2",
         "psr/container": "^1.0 | ^2.0",
