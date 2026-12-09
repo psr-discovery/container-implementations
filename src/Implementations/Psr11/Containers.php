@@ -124,12 +124,6 @@ final class Containers extends Implementation implements ContainersContract
             builder: static fn (string $class = '\Joomla\DI\Container'): object => new $class(),
         ));
 
-        self::$candidates->add(CandidateEntity::create(
-            package: 'contributte/psr11-container-interface',
-            version: '^0.4',
-            builder: static fn (string $class = '\Contributte\Psr11\Container'): object => new $class(),
-        ));
-
         return self::$candidates;
     }
 
@@ -194,5 +188,11 @@ final class Containers extends Implementation implements ContainersContract
         }
 
         $extendedCandidates->set(self::candidates());
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'contributte/psr11-container-interface',
+            version: '^0.4',
+            builder: static fn () => null,
+        ));
     }
 }

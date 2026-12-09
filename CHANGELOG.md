@@ -25,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 -   `aura/di` was built with `new Aura\Di\Container()`, which fails because that constructor requires an injection factory, so the package was always skipped. The builder now passes one.
 -   `yiisoft/di` 1.0 to 1.3 require a `ContainerConfig`, so those releases were skipped. The builder now passes one.
 -   `php-di/php-di` `^5.4.2` was offered, but its container cannot be constructed without arguments, so it was always skipped. The supported range is now `^6.0 | ^7.0`.
+-   `contributte/psr11-container-interface` wraps a Nette container and cannot be constructed without one, so it was always skipped. It moved to the candidates that need configuration: `Containers::allCandidates()` and `Discover::containers()` still list it, and `Discover::container()` no longer tries to build it.
 
 ## [1.2.0] - 2024-12-05
 

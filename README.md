@@ -27,7 +27,6 @@ Successful discovery requires the presence of a compatible implementation in the
 The following `psr/container-implementation` implementations are discovered and instantiated automatically:
 
 -   [aura/di](https://github.com/auraphp/Aura.Di) ^4.0
--   [contributte/psr11-container-interface](https://github.com/contributte/psr11-container-interface) ^0.4
 -   [illuminate/container](https://github.com/illuminate/container) ^8.0 | ^9.0 | ^10.0
 -   [joomla/di](https://github.com/joomla-framework/di) ^1.5 | ^2.0
 -   [laminas/laminas-servicemanager](https://github.com/laminas/laminas-servicemanager) ^3.3
@@ -38,6 +37,10 @@ The following `psr/container-implementation` implementations are discovered and 
 -   [symfony/dependency-injection](https://github.com/symfony/dependency-injection) ^3.3 | ^4.0 | ^5.0 | ^6.0 | ^7.0
 -   [symfony/symfony](https://github.com/symfony/symfony) ^3.3 | ^4.0 | ^5.0 | ^6.0 | ^7.0
 -   [yiisoft/di](https://github.com/yiisoft/di) ^1.0
+
+The following implementations can be discovered, but require manual instantiation due to their configuration requirements:
+
+-   [contributte/psr11-container-interface](https://github.com/contributte/psr11-container-interface) ^0.4
 
 The following mock implementations are also available:
 
