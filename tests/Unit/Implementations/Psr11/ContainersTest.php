@@ -49,10 +49,6 @@ it('makes Discover::container() return the instance passed to use()', function (
     expect(Discover::container())->toBe($instance);
 });
 
-it('lists the PSR-11 mock first', function (): void {
-    expect(array_key_first(Containers::candidates()->all()))->toBe('psr-mock/container-implementation');
-});
-
 it('adds to the list allCandidates() already returned', function (): void {
     $all = Containers::allCandidates();
 
@@ -114,7 +110,6 @@ dataset('installed implementations', [
 
 it('lists its candidates in priority order', function (): void {
     expect(array_keys(Containers::candidates()->all()))->toBe([
-        'psr-mock/container-implementation',
         'laravel/framework',
         'illuminate/container',
         'symfony/symfony',

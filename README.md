@@ -44,10 +44,6 @@ The following implementations can be discovered, but require manual instantiatio
 -   [contributte/psr11-container-interface](https://github.com/contributte/psr11-container-interface) ^0.4 | ^0.5 | ^0.6 | ^0.7
 -   [firehed/container](https://github.com/Firehed/container) ^1.0
 
-The following mock implementations are also available:
-
--   [psr-mock/container-implementation](https://github.com/psr-mock/container-implementation) ^1.0
-
 If [a particular implementation](https://packagist.org/providers/psr/container-implementation) is missing that you'd like to see, please open a pull request adding support.
 
 ## Installation
@@ -120,6 +116,8 @@ $container2 = Discover::container(singleton: true);
 This library will give priority to searching for a known, available mocking library before searching for a real implementation. This is to allow for easier testing of code that uses this library.
 
 The expectation is that these mocking libraries will always be installed as development dependencies, and therefore if they are available, they are intended to be used.
+
+No PSR-11 mocking library is supported yet. Support for one from [psr-mock](https://github.com/psr-mock) is planned.
 
 ## Preferring an Implementation
 

@@ -56,11 +56,7 @@ final class Containers extends Implementation implements ContainersContract
 
         self::$candidates = CandidatesCollection::create();
 
-        self::$candidates->add(CandidateEntity::create(
-            package: 'psr-mock/container-implementation',
-            version: '^1.0',
-            builder: static fn (string $class = '\PsrMock\Psr11\Container'): object => new $class(),
-        ));
+        // psr-mock/container-implementation is not published yet. Its candidate goes here, ahead of the others, when it is.
 
         self::$candidates->add(CandidateEntity::create(
             package: 'laravel/framework',
