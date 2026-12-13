@@ -45,6 +45,8 @@ The following implementations can be discovered, but require manual instantiatio
 
 -   [contributte/psr11-container-interface](https://github.com/contributte/psr11-container-interface) ^0.4 | ^0.5 | ^0.6 | ^0.7
 -   [firehed/container](https://github.com/Firehed/container) ^1.0
+-   [tempest/container](https://github.com/tempestphp/tempest-container) ^3.4
+-   [tempest/framework](https://github.com/tempestphp/tempest-framework) ^3.4
 
 If [a particular implementation](https://packagist.org/providers/psr/container-implementation) is missing that you'd like to see, please open a pull request adding support.
 

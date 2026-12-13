@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+-   `Discover::containers()` lists [`tempest/container`](https://github.com/tempestphp/tempest-container) `^3.4`, the container of Tempest, and `tempest/framework`, which replaces it. 3.4.0 is the first release whose container implements PSR-11. It is not instantiated: its `get()` throws a `ReflectionException` for an unknown entry, where PSR-11 asks for a `NotFoundExceptionInterface`.
+
 ## [1.5.0] - 2026-12-12
 
 ### Removed

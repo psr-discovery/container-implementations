@@ -219,5 +219,17 @@ final class Containers extends Implementation implements ContainersContract
             version: '^1.0',
             builder: static fn (): null => null,
         ));
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'tempest/framework',
+            version: '^3.4',
+            builder: static fn (): null => null,
+        ));
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'tempest/container',
+            version: '^3.4',
+            builder: static fn (): null => null,
+        ));
     }
 }

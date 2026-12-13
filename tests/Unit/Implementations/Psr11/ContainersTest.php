@@ -131,7 +131,23 @@ it('appends the candidates that need configuration in allCandidates()', function
         ...array_keys(Containers::candidates()->all()),
         'contributte/psr11-container-interface',
         'firehed/container',
+        'tempest/framework',
+        'tempest/container',
     ]);
+});
+
+it('lists tempest/container and tempest/framework from 3.4, the first release whose container is a PSR-11 container', function (string $package): void {
+    $version = Containers::allCandidates()->get($package)?->getVersion() ?? '';
+
+    expect(Semver::satisfies('3.4.0', $version))->toBeTrue()
+        ->and(Semver::satisfies('3.21.0', $version))->toBeTrue()
+        ->and(Semver::satisfies('3.3.1', $version))->toBeFalse()
+        ->and(Semver::satisfies('2.14.0', $version))->toBeFalse();
+})->with(['tempest/container', 'tempest/framework']);
+
+it('does not build tempest/container, whose get() throws no PSR-11 exception for an unknown entry', function (): void {
+    expect(Containers::candidates()->has('tempest/container'))->toBeFalse()
+        ->and(Containers::candidates()->has('tempest/framework'))->toBeFalse();
 });
 
 it('gives every candidate a version constraint Composer can parse', function (): void {
