@@ -181,8 +181,17 @@ it('offers illuminate/container from the same release as laravel/framework', fun
     $version = Containers::candidates()->get('illuminate/container')?->getVersion() ?? '';
 
     expect($version)->toBe(Containers::candidates()->get('laravel/framework')?->getVersion())
-        ->and(Semver::satisfies('7.30.6', $version))->toBeTrue();
+        ->and(Semver::satisfies('12.0.0', $version))->toBeTrue();
 });
+
+it('accepts Laravel from 12 and none of the releases before it', function (string $package): void {
+    $version = Containers::candidates()->get($package)?->getVersion() ?? '';
+
+    expect(Semver::satisfies('12.0.0', $version))->toBeTrue()
+        ->and(Semver::satisfies('13.0.0', $version))->toBeTrue()
+        ->and(Semver::satisfies('11.47.0', $version))->toBeFalse()
+        ->and(Semver::satisfies('7.30.6', $version))->toBeFalse();
+})->with(['laravel/framework', 'illuminate/container']);
 
 it('returns the same candidates collection on every call', function (): void {
     expect(Containers::candidates())->toBe(Containers::candidates())
