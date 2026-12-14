@@ -136,6 +136,12 @@ final class Containers extends Implementation implements ContainersContract
             builder: static fn (string $class = '\Internal\Container\ObjectContainer'): object => new $class(),
         ));
 
+        self::$candidates->add(CandidateEntity::create(
+            package: 'topthink/think-container',
+            version: '^2.0 | ^3.0',
+            builder: static fn (string $class = '\think\Container'): object => new $class(),
+        ));
+
         return self::$candidates;
     }
 

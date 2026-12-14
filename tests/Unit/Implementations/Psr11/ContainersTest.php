@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Composer\Semver\Constraint\ConstraintInterface;
 use Composer\Semver\{Semver, VersionParser};
-use Psr\Container\ContainerInterface;
+use Psr\Container\{ContainerInterface, NotFoundExceptionInterface};
 use PsrDiscovery\Collections\CandidatesCollection;
 use PsrDiscovery\Discover;
 use PsrDiscovery\Entities\CandidateEntity;
@@ -106,6 +106,7 @@ dataset('installed implementations', [
     'joomla/di',
     'spiral/core',
     'internal/container',
+    'topthink/think-container',
 ]);
 
 it('lists its candidates in priority order', function (): void {
@@ -123,6 +124,7 @@ it('lists its candidates in priority order', function (): void {
         'joomla/di',
         'spiral/core',
         'internal/container',
+        'topthink/think-container',
     ]);
 });
 
@@ -148,6 +150,30 @@ it('lists tempest/container and tempest/framework from 3.4, the first release wh
 it('does not build tempest/container, whose get() throws no PSR-11 exception for an unknown entry', function (): void {
     expect(Containers::candidates()->has('tempest/container'))->toBeFalse()
         ->and(Containers::candidates()->has('tempest/framework'))->toBeFalse();
+});
+
+it('starts the range of a package at the right release', function (string $package, string $without, string $with): void {
+    $version = Containers::allCandidates()->get($package)?->getVersion() ?? '';
+
+    expect(Semver::satisfies($with, $version))->toBeTrue()
+        ->and(Semver::satisfies($without, $version))->toBeFalse();
+})->with([
+    'topthink/think-container at 2.0, the first release with a PSR-11 container' => ['topthink/think-container', '1.0.0', '2.0.0'],
+]);
+
+it('builds a topthink/think-container container that throws a PSR-11 exception for an unknown entry', function (): void {
+    $container = Containers::candidates()->get('topthink/think-container')?->build();
+    $thrown = null;
+
+    try {
+        $container?->get('missing');
+    } catch (Throwable $throwable) {
+        $thrown = $throwable;
+    }
+
+    expect($container)->toBeInstanceOf(ContainerInterface::class)
+        ->and($container->has('missing'))->toBeFalse()
+        ->and($thrown)->toBeInstanceOf(NotFoundExceptionInterface::class);
 });
 
 it('gives every candidate a version constraint Composer can parse', function (): void {

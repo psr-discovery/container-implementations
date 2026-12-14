@@ -39,6 +39,7 @@ The following `psr/container-implementation` implementations are discovered and 
 -   [spiral/core](https://github.com/spiral/core) ^3.0
 -   [symfony/dependency-injection](https://github.com/symfony/dependency-injection) ^3.3 | ^4.0 | ^5.0 | ^6.0 | ^7.0 | ^8.0
 -   [symfony/symfony](https://github.com/symfony/symfony) ^3.3 | ^4.0 | ^5.0 | ^6.0 | ^7.0 | ^8.0
+-   [topthink/think-container](https://github.com/top-think/think-container) ^2.0 | ^3.0
 -   [yiisoft/di](https://github.com/yiisoft/di) ^1.0
 
 The following implementations can be discovered, but require manual instantiation due to their configuration requirements:

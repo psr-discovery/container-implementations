@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+-   [`topthink/think-container`](https://github.com/top-think/think-container) `^2.0 | ^3.0`, the container of ThinkPHP, is instantiated automatically. It ranks last, so `Discover::container()` returns it only where it returned `null` before.
+
 ### Removed
 
 -   `laravel/framework` and `illuminate/container` are accepted from 12 only (`^12.0 | ^13.0`). Laravel 7 to 11 are end-of-life. On those releases `Discover::container()` no longer returns `Illuminate\Container\Container`, and `Discover::containers()` no longer lists the two packages.
