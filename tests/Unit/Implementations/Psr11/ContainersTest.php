@@ -135,6 +135,10 @@ it('appends the candidates that need configuration in allCandidates()', function
         'firehed/container',
         'tempest/framework',
         'tempest/container',
+        'pimple/pimple',
+        'sanmai/di-container',
+        'laminas/laminas-di',
+        'hyperf/di',
     ]);
 });
 
@@ -152,12 +156,30 @@ it('does not build tempest/container, whose get() throws no PSR-11 exception for
         ->and(Containers::candidates()->has('tempest/framework'))->toBeFalse();
 });
 
+it('does not build pimple/pimple, whose PSR-11 container wraps a Pimple container it has to be given', function (string $package): void {
+    expect(Containers::candidates()->has($package))->toBeFalse()
+        ->and(Containers::allCandidates()->has($package))->toBeTrue();
+})->with(['pimple/pimple']);
+
+it('does not build a container whose get() throws no PSR-11 exception for an unknown entry', function (string $package): void {
+    expect(Containers::candidates()->has($package))->toBeFalse()
+        ->and(Containers::allCandidates()->has($package))->toBeTrue();
+})->with(['sanmai/di-container', 'laminas/laminas-di']);
+
+it('does not build hyperf/di, whose container resolves a class only inside a Hyperf application', function (string $package): void {
+    expect(Containers::candidates()->has($package))->toBeFalse()
+        ->and(Containers::allCandidates()->has($package))->toBeTrue();
+})->with(['hyperf/di']);
+
 it('starts the range of a package at the right release', function (string $package, string $without, string $with): void {
     $version = Containers::allCandidates()->get($package)?->getVersion() ?? '';
 
     expect(Semver::satisfies($with, $version))->toBeTrue()
         ->and(Semver::satisfies($without, $version))->toBeFalse();
 })->with([
+    'pimple/pimple at 3.2, the first release with a PSR-11 container' => ['pimple/pimple', '3.1.0', '3.2.0'],
+    'laminas/laminas-di at 3.10, the first release that installs on PHP 8.2' => ['laminas/laminas-di', '3.9.1', '3.10.0'],
+    'hyperf/di at 3.0, the first release for PHP 8' => ['hyperf/di', '2.2.33', '3.0.0'],
     'topthink/think-container at 2.0, the first release with a PSR-11 container' => ['topthink/think-container', '1.0.0', '2.0.0'],
 ]);
 

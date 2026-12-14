@@ -46,6 +46,10 @@ The following implementations can be discovered, but require manual instantiatio
 
 -   [contributte/psr11-container-interface](https://github.com/contributte/psr11-container-interface) ^0.4 | ^0.5 | ^0.6 | ^0.7
 -   [firehed/container](https://github.com/Firehed/container) ^1.0
+-   [hyperf/di](https://github.com/hyperf/di) ^3.0
+-   [laminas/laminas-di](https://github.com/laminas/laminas-di) ^3.10
+-   [pimple/pimple](https://github.com/silexphp/Pimple) ^3.2
+-   [sanmai/di-container](https://github.com/sanmai/di-container) ^0.1 | ^0.2
 -   [tempest/container](https://github.com/tempestphp/tempest-container) ^3.4
 -   [tempest/framework](https://github.com/tempestphp/tempest-framework) ^3.4
 

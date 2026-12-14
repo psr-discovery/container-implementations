@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Added
 
 -   [`topthink/think-container`](https://github.com/top-think/think-container) `^2.0 | ^3.0`, the container of ThinkPHP, is instantiated automatically. It ranks last, so `Discover::container()` returns it only where it returned `null` before.
+-   `Discover::containers()` lists [`pimple/pimple`](https://github.com/silexphp/Pimple) `^3.2`, [`sanmai/di-container`](https://github.com/sanmai/di-container) `^0.1 | ^0.2`, [`laminas/laminas-di`](https://github.com/laminas/laminas-di) `^3.10` and [`hyperf/di`](https://github.com/hyperf/di) `^3.0`. None is instantiated. `Pimple\Psr11\Container` wraps a Pimple container that the application has to supply. `DIContainer\Container` and `Laminas\Di\DefaultContainer` throw no PSR-11 exception for an unknown entry. `Hyperf\Di\Container` resolves a class only inside a Hyperf application.
 
 ### Removed
 

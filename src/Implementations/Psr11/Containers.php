@@ -237,5 +237,29 @@ final class Containers extends Implementation implements ContainersContract
             version: '^3.4',
             builder: static fn (): null => null,
         ));
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'pimple/pimple',
+            version: '^3.2',
+            builder: static fn (): null => null,
+        ));
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'sanmai/di-container',
+            version: '^0.1 | ^0.2',
+            builder: static fn (): null => null,
+        ));
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'laminas/laminas-di',
+            version: '^3.10',
+            builder: static fn (): null => null,
+        ));
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'hyperf/di',
+            version: '^3.0',
+            builder: static fn (): null => null,
+        ));
     }
 }
